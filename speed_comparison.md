@@ -213,7 +213,7 @@ class DatasetFromPatch(Dataset):
 
     def __getitem__(self, idx):
         tensor = read_image(self.paths[idx])
-        if tensor.size(1) != tile_size or tensor.size(2) != tile_size:
+        if tensor.size(1) != self.tile_size or tensor.size(2) != self.tile_size:
             tensor = NF.interpolate(tensor.unsqueeze(0), (self.tile_size)).squeeze(0)
         return tensor.type(torch.float32).div_(255)
 
