@@ -132,7 +132,7 @@ class DatasetWithOpenSlide(Dataset):
         y = idx // self.tiles_x
         img = self.dz.get_tile(self.deepest_layer, (x, y))
         tensor = TF.to_tensor(img)
-        if tensor.size(1) != tile_size or tensor.size(2) != tile_size:
+        if tensor.size(1) != self.tile_size or tensor.size(2) != self.tile_size:
             tensor = NF.interpolate(tensor.unsqueeze(0), (self.tile_size)).squeeze(0)
         return tensor
 
@@ -177,7 +177,7 @@ class DatasetWithVips(Dataset):
             shape=[tile.height, tile.width, tile.bands]
         )
         tensor = TF.to_tensor(tile)[:3, :, :]
-        if tensor.size(1) != tile_size or tensor.size(2) != tile_size:
+        if tensor.size(1) != self.tile_size or tensor.size(2) != self.tile_size:
             tensor = NF.interpolate(tensor.unsqueeze(0), (self.tile_size)).squeeze(0)
         return tensor
 
