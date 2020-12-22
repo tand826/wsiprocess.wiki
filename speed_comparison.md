@@ -201,16 +201,6 @@ def speed_DataLoaderWithVips():
 ### Load from files
 
 ```python
-def speed_DataLoaderFromPatch():
-    root = "CMU-1/patches/foreground"
-    dataset = DatasetFromPatch(root, tile_size=tile_size)
-    data_loader = DataLoader(dataset, batch_size=batch_size, num_workers=4)
-    for img in tqdm(data_loader):
-        assert img.dtype == torch.float32
-        assert len(img.shape) == 4
-        assert torch.all(0 <= img)
-        assert torch.all(img <= 1)
-
 
 class DatasetFromPatch(Dataset):
 
@@ -226,6 +216,17 @@ class DatasetFromPatch(Dataset):
         if tensor.size(1) != tile_size or tensor.size(2) != tile_size:
             tensor = NF.interpolate(tensor.unsqueeze(0), (self.tile_size)).squeeze(0)
         return tensor.type(torch.float32).div_(255)
+
+
+def speed_DataLoaderFromPatch():
+    root = "CMU-1/patches/foreground"
+    dataset = DatasetFromPatch(root, tile_size=tile_size)
+    data_loader = DataLoader(dataset, batch_size=batch_size, num_workers=4)
+    for img in tqdm(data_loader):
+        assert img.dtype == torch.float32
+        assert len(img.shape) == 4
+        assert torch.all(0 <= img)
+        assert torch.all(img <= 1)
 ```
 
 ```python
