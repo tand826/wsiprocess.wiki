@@ -60,7 +60,3 @@
     wget https://github.com/libvips/libvips/releases/download/${version}/vips-8.10.1.tar.gz
     tar xvfz vips-${version}.tar.gz
     cd vips-${version} && ./configure && make -j && sudo make install
-
-3. Install wsiprocess
-
-
