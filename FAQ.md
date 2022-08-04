@@ -1,2 +1,2 @@
 ## Q. get_thumbnail returns just the top half of the image.
-- A. Older version of openslide-tools sometimes fails to extract the thumbnail. Please update the openslide-tools version or compile it from source.
+- A. older version of pixman was reported to caused the problem ([issue](https://github.com/openslide/openslide/issues/291)). Please try to upgrade libpixman.
