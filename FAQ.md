@@ -1,0 +1,2 @@
+## Q. get_thumbnail returns just the top half of the image.
+- A. Older version of openslide-tools sometimes fails to extract the thumbnail. Please update the openslide-tools version or compile it from source.
