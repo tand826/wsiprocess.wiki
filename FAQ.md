@@ -10,4 +10,5 @@ cd build &&
 
 meson --prefix=/usr --buildtype=release &&
 ninja
+ninja install
 ```
