@@ -14,3 +14,7 @@ boolean prettyPrint = true
 def gson = GsonTools.getInstance(prettyPrint)
 new File("annotation.json").write(gson)
 ```
+
+## NDP.View2
+- https://www.hamamatsu.com/jp/ja/product/life-science-and-medical-systems/digital-slide-scanner/U12388-01.html
+- wsiprocess understands the annotation title as its label.
